@@ -1,0 +1,44 @@
+version: '3.9'
+
+services:
+
+  php:
+    image: php:8.2-apache
+    container_name: php-app
+    volumes:
+      - ./php:/var/www/html
+    ports:
+      - "8680:80"
+    depends_on:
+      - mysql
+    working_dir: /var/www/html
+    command: bash -c "docker-php-ext-install mysqli && apache2-foreground"
+
+  mysql:
+    image: mysql:8
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: registration_db
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d
+    ports:
+      - "3306:3306"
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: phpmyadmin
+    restart: always
+    ports:
+      - "6081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_USER: root
+      PMA_PASSWORD: rootpassword
+    depends_on:
+      - mysql
+
+volumes:
+  mysql-data:

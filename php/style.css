@@ -1,0 +1,20 @@
+body {
+    background: linear-gradient(135deg, #4d79ff, #0dcaf0);
+}
+
+.registration-card {
+    width: 420px;
+    background: #ffffff;
+    animation: fadeIn 0.8s ease-in-out;
+    border-radius: 20px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 10px rgba(13,110,253,0.3);
+}
